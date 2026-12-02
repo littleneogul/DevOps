@@ -7,8 +7,6 @@ kubectl get secret guestbook-secret -o yaml | grep REDIS_PASSWORD
 kubectl get secret guestbook-secret -o jsonpath='{.data.REDIS_PASSWORD}' | base64 -d; echo
 ```
 
-![secret](images/11_secret.png)
-
 - Secret에 저장된 값은 `Q0hBTkdFX01F`처럼 알아보기 힘든 문자열로 보임
 - 하지만 `base64 -d` 한 줄이면 원래 값 `CHANGE_ME`가 그대로 나옴
 - **왜 안전하지 않은가**
@@ -26,11 +24,7 @@ kubectl rollout restart deployment guestbook
 kubectl rollout status deployment guestbook
 ```
 
-| 변경 전 | 변경 후 |
-|---|---|
-| ![before](images/11_before.png) | ![after](images/11_after.png) |
-
-![configmap](images/11_configmap.png)
+![ConfigMap 수정](11주차_ConfigMap_수정.JPG)
 
 - 이미지를 다시 빌드하지 않고 ConfigMap 값만 바꿔서 제목(`방명록 (k8s)` → `현우의 방명록`)과 색(초록 → 보라)을 바꿈
 - `apply`만 하면 화면이 그대로임
@@ -47,7 +41,7 @@ kubectl scale deployment redis --replicas=1
 kubectl get pods -w
 ```
 
-![readiness](images/11_readiness.png)
+![readiness 실패](11주차_readiness_실패.JPG)
 
 - Redis를 끄자 guestbook Pod 5개가 STATUS는 Running인 채로 READY만 `1/1` → `0/1`
   - `/readyz`가 Redis에 ping을 보내는데 실패해서 503을 반환하기 때문
@@ -67,9 +61,7 @@ kubectl get pods -w
 kubectl describe pod guestbook-6d888986f7-sh6mc | tail -15
 ```
 
-![liveness](images/11_liveness.png)
-
-![describe](images/11_describe.png)
+![liveness 실패](11주차_liveness_실패.JPG)
 
 - 없는 경로(`/devops`)로 liveness를 걸자 RESTARTS가 1 → 2 → 3 → 4 → 5로 계속 증가
 - describe의 Events에서 원인 확인
@@ -84,8 +76,6 @@ kubectl describe pod guestbook-6d888986f7-sh6mc | tail -15
 kubectl apply -f guestbook/k8s/deployment.yaml
 kubectl get pods -w
 ```
-
-![recovered](images/11_recovered.png)
 
 - `apply -f`로 YAML 파일 상태로 되돌리자 RESTARTS 0인 정상 Pod로 교체됨
 - 10주차에 `kubectl scale`로 5개로 늘렸던 replicas도 파일에 적힌 2개로 돌아옴
