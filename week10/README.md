@@ -7,7 +7,7 @@ kubectl scale deployment guestbook --replicas=5
 kubectl get pods -o wide
 ```
 
-![replicas 5](10주차_replicas_5.jpg)
+![replicas 5](10주차_replicas_5.JPG)
 
 - Pod 5개 모두 STATUS는 Running
 - 처음 띄운 2개(`x8865`, `x8cj4`)는 READY `0/1`
